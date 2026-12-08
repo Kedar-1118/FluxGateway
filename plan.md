@@ -20,16 +20,16 @@ This plan translates [reference.md](file:///k:/Projects/API%20gateway/reference.
 
 ### Tasks
 - [ ] **Environment Setup (WSL2 Ubuntu / Linux):** Install `build-essential`, `clang`, `clang-format`, `clang-tidy`, `cmake`, `ninja-build`, `gdb`, `pkg-config`, `libssl-dev`, `libboost-all-dev`, `libyaml-cpp-dev`, `libspdlog-dev`, `libgtest-dev`, `nlohmann-json3-dev`, `valgrind`, `curl`.
-- [ ] **Scaffold Directory Structure:**
+- [x] **Scaffold Directory Structure:**
   - `apps/{gateway,control-plane,fluxctl}/main.cpp`
   - `include/flux/{core,network,http,tls,routing,upstream,loadbalancer,middleware,ratelimit,cache,resilience,discovery,security,config,telemetry,control}/`
   - `src/` mirroring `include/flux/`
   - `tests/{unit,integration,concurrency,fuzz,failure}/`
   - `benchmarks/`, `configs/`, `proto/`, `examples/backend-services/`, `deployments/{docker,kubernetes}/`, `docs/adr/`
-- [ ] **Build System (`CMakeLists.txt` & `CMakePresets.json`):**
+- [x] **Build System (`CMakeLists.txt` & `CMakePresets.json`):**
   - Configure C++20 (`-Wall -Wextra -Wpedantic`), `CMAKE_EXPORT_COMPILE_COMMANDS ON`, Ninja generator.
   - Add CMake presets: `debug`, `release`, `asan-ubsan` (`-fsanitize=address,undefined`), `tsan` (`-fsanitize=thread`).
-- [ ] **Formatting & CI:** Add `.clang-format`, `.clang-tidy`, and a GitHub Actions workflow running Debug + ASan/UBSan + TSan + GoogleTest on every push.
+- [x] **Formatting & CI:** Add `.clang-format`, `.clang-tidy`, and a GitHub Actions workflow running Debug + ASan/UBSan + TSan + GoogleTest on every push.
 
 ### Exit Criteria
 - `cmake --preset debug && cmake --build --preset debug` compiles a minimal `fluxgateway` target cleanly and `ctest` runs a smoke test.
