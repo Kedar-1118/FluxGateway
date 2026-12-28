@@ -41,24 +41,24 @@ This plan translates [reference.md](file:///k:/Projects/API%20gateway/reference.
 **Goal:** Build RAII primitives, a bounded thread pool, reusable buffers, timers, and a multi-reactor `epoll` TCP engine.
 
 ### Step 1.1 — Core C++ Primitives (`include/flux/core/`, `src/core/`)
-- [ ] **`FileDescriptor`:** Move-only RAII wrapper (`get()`, `valid()`, `release()`, `reset()`).
-- [ ] **`Buffer` & `RingBuffer`:** Byte buffer with `append()`, `readable()` (`std::span<const char>`), `consume()`, `reserve()`, `clear()`.
-- [ ] **`ThreadPool`:** Fixed worker threads, bounded task queue, rejection policy when full, `std::future` support, graceful shutdown, exception safety, and queue depth metrics.
-- [ ] **`TimerQueue`:** Min-heap timer scheduler using `std::chrono::steady_clock` (supports cancellation and injectable clock).
+- [x] **`FileDescriptor`:** Move-only RAII wrapper (`get()`, `valid()`, `release()`, `reset()`).
+- [x] **`Buffer` & `RingBuffer`:** Byte buffer with `append()`, `readable()` (`std::span<const char>`), `consume()`, `reserve()`, `clear()`.
+- [x] **`ThreadPool`:** Fixed worker threads, bounded task queue, rejection policy when full, `std::future` support, graceful shutdown, exception safety, and queue depth metrics.
+- [x] **`TimerQueue`:** Min-heap timer scheduler using `std::chrono::steady_clock` (supports cancellation and injectable clock).
 
 ### Step 1.2 — Concurrency Baselines (Learning & Benchmarking)
-- [ ] Implement 3 throwaway/benchmark echo server baselines in `benchmarks/` or `examples/`:
+- [x] Implement 3 throwaway/benchmark echo server baselines in `benchmarks/` or `examples/`:
   1. Sequential blocking TCP server
   2. Thread-per-connection server
   3. Blocking thread-pool server
 - [ ] Record baseline RPS and latency under `wrk` / `ab` / custom TCP load script.
 
 ### Step 1.3 — `epoll` Reactor & Multi-Reactor Engine (`include/flux/network/`, `src/network/`)
-- [ ] **`Socket`:** Nonblocking TCP socket wrapper (`accept4` with `SOCK_NONBLOCK | SOCK_CLOEXEC`, `SO_REUSEADDR`, `SO_REUSEPORT`, `TCP_NODELAY`).
-- [ ] **`EpollPoller`:** Wrapper around `epoll_create1`, `epoll_ctl`, `epoll_wait` (start level-triggered, then migrate to edge-triggered `EPOLLET` draining until `EAGAIN`).
-- [ ] **`Connection`:** Owns client `FileDescriptor`, input/output `Buffer`s, partial read/write handling, idle timeout, and safe cleanup/generation IDs.
-- [ ] **`EventLoop`:** Single-thread loop running `epoll_wait` -> dispatch I/O -> `processExpiredTimers()` -> `processPendingTasks()` (woken via `eventfd`).
-- [ ] **`TcpServer` (Multi-Reactor):** Dedicated acceptor (or `SO_REUSEPORT` reactors) distributing connections to $N$ `EventLoop` threads; each reactor owns its connections lock-free.
+- [x] **`Socket`:** Nonblocking TCP socket wrapper (`accept4` with `SOCK_NONBLOCK | SOCK_CLOEXEC`, `SO_REUSEADDR`, `SO_REUSEPORT`, `TCP_NODELAY`).
+- [x] **`EpollPoller`:** Wrapper around `epoll_create1`, `epoll_ctl`, `epoll_wait` (start level-triggered, then migrate to edge-triggered `EPOLLET` draining until `EAGAIN`).
+- [x] **`Connection`:** Owns client `FileDescriptor`, input/output `Buffer`s, partial read/write handling, idle timeout, and safe cleanup/generation IDs.
+- [x] **`EventLoop`:** Single-thread loop running `epoll_wait` -> dispatch I/O -> `processExpiredTimers()` -> `processPendingTasks()` (woken via `eventfd`).
+- [x] **`TcpServer` (Multi-Reactor):** Dedicated acceptor (or `SO_REUSEPORT` reactors) distributing connections to $N$ `EventLoop` threads; each reactor owns its connections lock-free.
 
 ### Verification & Deliverables
 - Unit tests: `fileDescriptorTest.cpp`, `bufferTest.cpp`, `threadPoolTest.cpp`, `timerQueueTest.cpp`.
